@@ -1,0 +1,132 @@
+﻿# YOLO11n Detector Reliability
+
+**Independent research by Ashwin Lakshminarasimhan | VIT**
+
+This project studies the reliability of YOLO11n for person detection
+under common image corruptions, synthetic fisheye distortion and
+digital adversarial perturbations.
+
+## Research scope
+
+- Evaluated YOLO11n on 500 COCO val2017 images containing people.
+- Tested 14 synthetic image-shift conditions.
+- Measured recall, precision, calibration and test-time view signals.
+- Evaluated a white-box PGD attack on a 100-image subset.
+- Compared PGD with a random-noise control.
+
+## Selected findings
+
+- Clean person recall at confidence 0.25 was approximately 65.6%.
+- Under severe JPEG compression, recall decreased to approximately 5.9%.
+- In the attack subset, PGD suppressed detections in all 96 images
+  that had at least one person detection on the clean image.
+- The equal-size random-noise control suppressed detections in 0 of
+  those 96 images.
+
+These findings apply to the evaluated model, data and experimental
+conditions. They do not establish general robustness across models
+or real-world camera systems.
+
+## Repository contents
+
+- `run.py`: experiment entry point.
+- `attack.py`: PGD attack implementation.
+- `corruptions.py`: image corruption and fisheye transformations.
+- `data.py`: COCO data preparation.
+- `infer.py`: YOLO inference and prediction caching.
+- `metrics.py`: detection metrics and matching.
+- `reliability.py`: reliability and test-time view analysis.
+- `results/`: selected aggregate outputs and figures.
+- `report/`: research report and generated formats.
+
+## Setup
+
+Python 3.12 is recommended.
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Run experiments
+
+Run a small baseline check:
+
+```bash
+python run.py --stage baseline --limit 20
+```
+
+Run the full baseline:
+
+```bash
+python run.py --stage baseline
+```
+
+Run image-shift experiments:
+
+```bash
+python run.py --stage shift
+```
+
+Run reliability analysis:
+
+```bash
+python run.py --stage reliability
+```
+
+Run the PGD gradient check:
+
+```bash
+python run.py --stage attack --gradcheck 5
+```
+
+Run the attack experiment:
+
+```bash
+python run.py --stage attack
+```
+
+The repository includes `reproduce.bat` and `reproduce.sh` for
+running the complete pipeline.
+
+The COCO images and annotations are not included. The data preparation
+code downloads the required source data. Model weights are also not
+bundled. Follow the applicable terms for each asset.
+
+## Results and report
+
+- [Research report (PDF)](report/report.pdf)
+- [Research report (Markdown)](report/report.md)
+- [Aggregate results](results/summary.md)
+- [Main results table](results/table.csv)
+
+## Limitations
+
+This study uses one detector (YOLO11n), the COCO val2017 person
+class, synthetic image corruptions and a digital white-box attack.
+The attack is not adaptive to the tested view transformations.
+The fisheye distortion is synthetic, not captured from a real
+fisheye camera.
+
+The results are preliminary and should be interpreted within
+these limits.
+
+## Licensing
+
+The project code is provided under the MIT License in `LICENSE`.
+COCO data, model weights and third-party dependencies have their
+own terms. They are not relicensed by this repository.

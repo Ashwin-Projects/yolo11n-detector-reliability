@@ -1,0 +1,25 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Dataset and model assets
+data/coco/
+weights/
+
+# Large or individual experiment artifacts
+results/adv/
+results/preds/
+results/vis/
+results/bins/
+results/dets/
+results/fisheye/
+
+# Local environments and editor files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
