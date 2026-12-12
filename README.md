@@ -18,10 +18,11 @@ digital adversarial perturbations.
 
 - Clean person recall at confidence 0.25 was approximately 65.6%.
 - Under severe JPEG compression, recall decreased to approximately 5.9%.
-- In the attack subset, PGD suppressed detections in all 96 images
-  that had at least one person detection on the clean image.
-- The equal-size random-noise control suppressed detections in 0 of
-  those 96 images.
+- In the attack subset, PGD (ε = 4/255) suppressed all person
+  detections at confidence 0.25 in all 96 images that had at least one
+  on the clean image.
+- A random-noise control of ±8/255 (twice that PGD budget) suppressed
+  them in 0 of those 96 images.
 
 These findings apply to the evaluated model, data and experimental
 conditions. They do not establish general robustness across models
