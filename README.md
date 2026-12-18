@@ -1,4 +1,10 @@
-﻿# YOLO11n Detector Reliability
+﻿**Does a Person Detector Know What It Misses? A Preliminary Study of Confidence Reliability under Corruptions, Fisheye Distortion and Adversarial Attacks**
+
+Preliminary research paper (4 pages): [PDF](report/report.pdf) · [Markdown](report/report.md)
+
+Under synthetic shift, YOLO11n's person recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059 while precision stays between 0.747 and 0.873, and because a missed person produces no detection, per-detection calibration metrics cannot account for these misses. Under a white-box PGD attack with ε = 4/255, all person detections are removed in 96/96 images.
+
+# YOLO11n Detector Reliability
 
 **Independent research by Ashwin Lakshminarasimhan | VIT**
 
