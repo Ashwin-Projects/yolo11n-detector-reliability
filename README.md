@@ -117,7 +117,7 @@ bundled. Follow the applicable terms for each asset.
 ## Results and report
 
 - [Research report (PDF)](report/report.pdf)
-  - The report was built from the research archive (Ashwin-Projects/yolo-reliability-shift-attacks); build_report.py here is kept for reference and needs the archive's results/bins and results/fisheye to run.
+  - The report was built from the research archive (Ashwin-Projects/yolo-reliability-shift-attacks); build_report.py here is kept for reference and needs the archive's results/bins, results/fisheye and the README's "### Runtime on CPU" table to run.
 - [Research report (Markdown)](report/report.md)
 - [Aggregate results](results/summary.md)
 - [Main results table](results/table.csv)
