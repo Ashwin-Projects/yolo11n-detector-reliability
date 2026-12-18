@@ -2,7 +2,7 @@
 
 **Ashwin Lakshminarasimhan**, VIT Vellore
 
-**Preliminary results** · 2026-11-03 · all numbers produced by the code and data of commit `a4e3e1d`
+**Preliminary results** · 2026-11-03 · all numbers produced by the code and data frozen in commit [`ec2a36d`](https://github.com/Ashwin-Projects/yolo11n-detector-reliability/commit/ec2a36d353af97cfdd63a38302d7548335137266)
 
 ## Abstract
 
@@ -91,14 +91,14 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 
 ## 6 Next steps
 
-- Position-dependent adversarial vulnerability under fisheye geometry: place the same person at the image centre and at the edge, and measure the minimal attack strength that removes the detection.
+- Done: a pre-registered follow-up found that synthetic fisheye distortion adds a small amount of adversarial vulnerability beyond reduced apparent size (772 persons, YOLO11n, white-box PGD). See [yolo-fisheye-reliability](https://github.com/Ashwin-Projects/yolo-fisheye-reliability).
 - An adaptive EOT attack [8] against the flip and rescale signals.
 - Larger YOLO models and at least one non-YOLO detector.
 - Real overhead fisheye data, for example the datasets used with RAPiD [10].
 
 ## 7 Reproducibility
 
-Code, all result CSVs and the prediction caches are in a local git repository (results frozen at commit `a4e3e1d`). `reproduce.bat` (Windows) and `reproduce.sh` run all stages and rebuild `results/summary.md`; rerunning them from the caches reproduced all 100 result CSVs byte-identically. `RESEARCH_LOG.md` records every problem, fix and design decision. CPU runtimes as measured on the machine that produced the results (from the README):
+Code, all result CSVs and the report are in the [public repository](https://github.com/Ashwin-Projects/yolo11n-detector-reliability); the frozen results were published in commit [`ec2a36d`](https://github.com/Ashwin-Projects/yolo11n-detector-reliability/commit/ec2a36d353af97cfdd63a38302d7548335137266). The numbers were first produced at commit `a4e3e1d` of a private working repository; result files were copied unchanged. `reproduce.bat` (Windows) and `reproduce.sh` run all stages and rebuild `results/summary.md`; rerunning them from the caches reproduced all 100 result CSVs byte-identically. `RESEARCH_LOG.md` records every problem, fix and design decision. CPU runtimes as measured on the machine that produced the results (from the README):
 
 | Stage | Full | From cache |
 |---|---|---|
